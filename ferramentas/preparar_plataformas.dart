@@ -68,7 +68,7 @@ void _assinatura() {
     _falhar('Modelo do Gradle mudou. Configure a assinatura conforme docs/PUBLICACAO.md');
   }
   s = s.replaceFirst('    buildTypes {', '''
-    val chaves = java.util.Properties()
+    val chaves = Properties()
     val arquivoDeChaves = rootProject.file("key.properties")
     if (arquivoDeChaves.exists()) {
         arquivoDeChaves.inputStream().use { chaves.load(it) }
@@ -85,5 +85,7 @@ void _assinatura() {
     buildTypes {''');
   s = s.replaceFirst(debug,
       'signingConfig = signingConfigs.getByName(if (arquivoDeChaves.exists()) "release" else "debug")');
+  // Dentro do Gradle, "java" significa outra coisa; por isso o import no topo.
+  s = 'import java.util.Properties\n\n$s';
   f.writeAsStringSync(s);
 }
