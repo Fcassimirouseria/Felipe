@@ -1,0 +1,29 @@
+name: capi_aprender
+description: Jogos educativos em português do Brasil para crianças de 3 a 6 anos.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Tocar os MP3 embutidos (narração e efeitos) sem internet.
+  audioplayers: ^6.1.0
+  # Guardar progresso e ajustes somente no aparelho.
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/imagens/mascote/
+    - assets/imagens/objetos/
+    - assets/imagens/modulos/
+    - assets/audio/voz/
+    - assets/audio/efeitos/

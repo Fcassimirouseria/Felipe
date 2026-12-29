@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+# Nunca envie as chaves de assinatura para o repositório
+android/key.properties
+*.jks
+*.keystore
